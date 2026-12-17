@@ -17,3 +17,9 @@ def query(sql):
 
 def toi_matches(tic):
     return query(f"select toi, tid, pl_orbper from toi where tid={int(tic)}")
+
+
+def confirmed_matches(tic):
+    return query(
+        f"select pl_name, pl_orbper from pscomppars where tic_id='TIC {int(tic)}'"
+    )
