@@ -26,3 +26,17 @@ def clean(sectors):
     return sectors.stitch(
         lambda x: x.remove_nans().normalize().flatten(window_length=901)
     ).remove_outliers(sigma_lower=20, sigma_upper=4)
+
+
+def search(lc, min_period=0.5, max_period=15.0):
+    periods = np.linspace(min_period, max_period, 100_000)
+    bls = lc.to_periodogram(
+        "bls", period=periods, duration=[0.04, 0.08, 0.12], frequency_factor=1000
+    )
+    best = {
+        "period": float(bls.period_at_max_power.value),
+        "t0": float(bls.transit_time_at_max_power.value),
+        "duration": float(bls.duration_at_max_power.value),
+        "depth": float(bls.depth_at_max_power),
+    }
+    return bls, best
