@@ -19,3 +19,10 @@ def load(target, max_sectors=3):
     if len(found) == 0:
         return None
     return found[:max_sectors].download_all()
+
+
+def clean(sectors):
+    """Flatten sector by sector, so one noisy sector does not distort the rest."""
+    return sectors.stitch(
+        lambda x: x.remove_nans().normalize().flatten(window_length=901)
+    ).remove_outliers(sigma_lower=20, sigma_upper=4)
