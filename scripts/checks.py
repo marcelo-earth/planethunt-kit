@@ -23,3 +23,11 @@ def odd_even_sigma(time, flux, period, t0, duration):
         stats.append((1 - np.mean(values), np.std(values) / np.sqrt(len(values))))
     (a, ea), (b, eb) = stats
     return float(abs(a - b) / np.hypot(ea, eb))
+
+
+def secondary_depth(time, flux, period, t0, duration):
+    """Depth half an orbit after the transit. A clear one suggests a binary."""
+    _, inside = transit_numbers(time, period, t0 + period / 2, duration)
+    if not inside.any():
+        return float("nan")
+    return float(1 - np.median(flux[inside]))
