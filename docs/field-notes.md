@@ -25,3 +25,7 @@ If other stars nearby dim at the same moments, the cause is the instrument.
 ## Find which pixel dims
 
 A faint eclipsing binary beside your star can produce a convincing, planet sized dip.
+
+## Read the raw light curve
+
+A variable star can trick a period search into reporting a multiple of its real rhythm.
