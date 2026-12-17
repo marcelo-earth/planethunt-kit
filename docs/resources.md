@@ -11,3 +11,5 @@
 - **[Search for a period](https://docs.astropy.org/en/stable/timeseries/bls.html)** (Guide). Use box least squares to compare transit durations and trial periods. Fold the data and check odd and even events separately.
 
 - **[AstroNet](https://github.com/google-research/exoplanet-ml)** (Model). Study a neural network trained to classify Kepler signals. Check the training population before applying it to TESS.
+
+- **[Transit depth](https://science.nasa.gov/exoplanets/how-do-we-find-exoplanets/)** (Guide). For a small opaque planet and a uniformly bright star, fractional depth is approximately the squared radius ratio. A 1% dip suggests a radius ratio of 0.1. Blending can bias this estimate.
