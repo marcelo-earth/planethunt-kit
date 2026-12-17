@@ -10,3 +10,16 @@ def transit_numbers(time, period, t0, duration):
     numbers = np.round((time - t0) / period)
     inside = np.abs(time - (t0 + numbers * period)) < duration / 2
     return numbers, inside
+
+
+def odd_even_sigma(time, flux, period, t0, duration):
+    """Above 3 suggests two stars eclipsing at twice the period."""
+    numbers, inside = transit_numbers(time, period, t0, duration)
+    stats = []
+    for parity in (0, 1):
+        values = flux[inside & (numbers % 2 == parity)]
+        if len(values) < 3:
+            return float("nan")
+        stats.append((1 - np.mean(values), np.std(values) / np.sqrt(len(values))))
+    (a, ea), (b, eb) = stats
+    return float(abs(a - b) / np.hypot(ea, eb))
