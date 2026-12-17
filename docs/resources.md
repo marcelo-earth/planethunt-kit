@@ -7,3 +7,5 @@
 - **[NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/)** (Dataset). Compare measured periods and radii against published systems.
 
 - **[Your first light curve](https://lightkurve.github.io/lightkurve/tutorials/1-getting-started/what-is-lightkurve.html)** (Notebook). Download and plot public photometry with Lightkurve.
+
+- **[Search for a period](https://docs.astropy.org/en/stable/timeseries/bls.html)** (Guide). Use box least squares to compare transit durations and trial periods. Fold the data and check odd and even events separately.
