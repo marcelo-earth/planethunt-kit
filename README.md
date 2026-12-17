@@ -26,3 +26,7 @@ Put one target per line in `targets.txt`. Re-running resumes where it stopped.
 ## Know what you can miss
 
     uv run python scripts/inject.py "WASP-126"
+
+## Tests
+
+    uv run python -m unittest discover tests
