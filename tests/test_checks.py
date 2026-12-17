@@ -25,3 +25,8 @@ class OddEven(unittest.TestCase):
 
     def test_different_depths_fail(self):
         self.assertGreater(odd_even_sigma(*curve(odd=0.02), PERIOD, T0, DURATION), 3)
+
+
+class Secondary(unittest.TestCase):
+    def test_no_secondary(self):
+        self.assertAlmostEqual(secondary_depth(*curve(), PERIOD, T0, DURATION), 0, places=2)
