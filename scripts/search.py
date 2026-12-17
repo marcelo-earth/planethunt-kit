@@ -52,3 +52,22 @@ def plot(lc, best, name):
     ax.figure.savefig(path, dpi=120)
     plt.close(ax.figure)
     return path
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("target")
+    ap.add_argument("--sectors", type=int, default=3)
+    args = ap.parse_args()
+    sectors = load(args.target, args.sectors)
+    if sectors is None:
+        raise SystemExit(f"No SPOC light curves for {args.target}")
+    lc = clean(sectors)
+    _, best = search(lc)
+    print(f"Period {best['period']:.4f} d, depth {best['depth'] * 1e6:.0f} ppm, "
+          f"duration {best['duration'] * 24:.1f} h, t0 {best['t0']:.4f}")
+    print(f"Plot saved to {plot(lc, best, args.target)}")
+
+
+if __name__ == "__main__":
+    main()
