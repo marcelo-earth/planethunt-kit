@@ -11,3 +11,8 @@ Download public data, find repeating dips, and try hard to prove they are not pl
 [Open the notebook in Colab](https://colab.research.google.com/github/marcelo-earth/planethunt-kit/blob/main/notebooks/first-transit.ipynb), or run it locally with [uv](https://docs.astral.sh/uv/):
 
     uv run python scripts/search.py "WASP-126"
+
+## Test a signal
+
+    uv run python scripts/checks.py "WASP-126"
+    uv run python scripts/crossmatch.py 25155310 3.2888
