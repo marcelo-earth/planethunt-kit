@@ -33,3 +33,7 @@ A variable star can trick a period search into reporting a multiple of its real 
 ## A low score is not proof
 
 A small false positive probability does not mean planet. Statistical tools trust whatever signal you give them.
+
+## Measure what you can miss
+
+Inject fake transits into real data and count how many you recover before saying there is nothing there.
