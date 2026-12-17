@@ -17,3 +17,7 @@ A dip that appears in only the latest sector or two is rarely a planet.
 ## Look at each transit on its own
 
 A couple of deep events can fake a shallow repeating signal once you fold the data.
+
+## Check the neighbors
+
+If other stars nearby dim at the same moments, the cause is the instrument.
