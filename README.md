@@ -30,3 +30,10 @@ Put one target per line in `targets.txt`. Re-running resumes where it stopped.
 ## Tests
 
     uv run python -m unittest discover tests
+
+## What is inside
+
+- `notebooks/`: the starter notebook.
+- `scripts/`: search, checks, cross match, batch and injection.
+- `prompts/`: prompts for your AI assistant.
+- `docs/`: field notes and resources.
