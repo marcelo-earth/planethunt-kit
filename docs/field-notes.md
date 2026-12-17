@@ -13,3 +13,7 @@ That is the orbit of TESS and half of it. Scattered light and pointing effects r
 ## Ask every sector
 
 A dip that appears in only the latest sector or two is rarely a planet.
+
+## Look at each transit on its own
+
+A couple of deep events can fake a shallow repeating signal once you fold the data.
