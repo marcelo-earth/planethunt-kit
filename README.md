@@ -37,3 +37,7 @@ Put one target per line in `targets.txt`. Re-running resumes where it stopped.
 - `scripts/`: search, checks, cross match, batch and injection.
 - `prompts/`: prompts for your AI assistant.
 - `docs/`: field notes and resources.
+
+## License
+
+MIT. The same kit lives at [planethunt.space/kit](https://planethunt.space/kit).
