@@ -40,3 +40,15 @@ def search(lc, min_period=0.5, max_period=15.0):
         "depth": float(bls.depth_at_max_power),
     }
     return bls, best
+
+
+def plot(lc, best, name):
+    Path("plots").mkdir(exist_ok=True)
+    folded = lc.fold(period=best["period"], epoch_time=best["t0"])
+    ax = folded.scatter()
+    folded.bin(time_bin_size=0.01).scatter(ax=ax, color="red")
+    ax.set_xlim(-0.5, 0.5)
+    path = Path("plots") / f"{name.replace(' ', '_')}.png"
+    ax.figure.savefig(path, dpi=120)
+    plt.close(ax.figure)
+    return path
