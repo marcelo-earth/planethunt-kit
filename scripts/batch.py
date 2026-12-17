@@ -18,3 +18,33 @@ def run(target):
         return {"target": target, "status": "no data"}
     _, best = search(clean(sectors))
     return {"target": target, "status": "searched", **best}
+
+
+def done():
+    if not OUT.exists():
+        return set()
+    with OUT.open() as f:
+        return {row["target"] for row in csv.DictReader(f) if not row["status"].startswith("error")}
+
+
+def main():
+    targets = [t.strip() for t in Path(sys.argv[1]).read_text().splitlines() if t.strip()]
+    seen, new = done(), not OUT.exists()
+    with OUT.open("a", newline="") as f:
+        writer = csv.DictWriter(f, FIELDS)
+        if new:
+            writer.writeheader()
+        for target in targets:
+            if target in seen:
+                continue
+            try:
+                row = run(target)
+            except Exception as err:
+                row = {"target": target, "status": f"error: {type(err).__name__}"}
+            writer.writerow(row)
+            f.flush()
+            print(row["target"], row["status"])
+
+
+if __name__ == "__main__":
+    main()
