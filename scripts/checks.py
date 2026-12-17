@@ -42,3 +42,27 @@ def event_depths(time, flux, period, t0, duration, min_points=5):
         if len(values) >= min_points:
             depths.append(float(1 - np.median(values)))
     return depths
+
+
+def main():
+    import sys
+
+    from search import clean, load, search
+
+    target = sys.argv[1]
+    sectors = load(target)
+    if sectors is None:
+        raise SystemExit(f"No SPOC light curves for {target}")
+    lc = clean(sectors)
+    _, best = search(lc)
+    args = (lc.time.value, np.asarray(lc.flux.value), best["period"], best["t0"], best["duration"])
+    depths = event_depths(*args)
+    print(f"Period {best['period']:.4f} d")
+    print(f"Odd vs even: {odd_even_sigma(*args):.1f} sigma")
+    print(f"Half an orbit later: {secondary_depth(*args) * 1e6:.0f} ppm")
+    if depths:
+        print(f"{len(depths)} transits, {min(depths) * 1e6:.0f} to {max(depths) * 1e6:.0f} ppm")
+
+
+if __name__ == "__main__":
+    main()
