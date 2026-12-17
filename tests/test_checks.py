@@ -30,3 +30,14 @@ class OddEven(unittest.TestCase):
 class Secondary(unittest.TestCase):
     def test_no_secondary(self):
         self.assertAlmostEqual(secondary_depth(*curve(), PERIOD, T0, DURATION), 0, places=2)
+
+
+class Events(unittest.TestCase):
+    def test_every_transit_is_measured(self):
+        depths = event_depths(*curve(), PERIOD, T0, DURATION)
+        self.assertEqual(len(depths), 10)
+        self.assertTrue(all(abs(d - 0.01) < 0.002 for d in depths))
+
+
+if __name__ == "__main__":
+    unittest.main()
