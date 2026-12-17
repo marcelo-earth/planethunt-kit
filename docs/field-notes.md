@@ -29,3 +29,7 @@ A faint eclipsing binary beside your star can produce a convincing, planet sized
 ## Read the raw light curve
 
 A variable star can trick a period search into reporting a multiple of its real rhythm.
+
+## A low score is not proof
+
+A small false positive probability does not mean planet. Statistical tools trust whatever signal you give them.
