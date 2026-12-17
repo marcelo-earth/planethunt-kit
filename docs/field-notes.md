@@ -21,3 +21,7 @@ A couple of deep events can fake a shallow repeating signal once you fold the da
 ## Check the neighbors
 
 If other stars nearby dim at the same moments, the cause is the instrument.
+
+## Find which pixel dims
+
+A faint eclipsing binary beside your star can produce a convincing, planet sized dip.
