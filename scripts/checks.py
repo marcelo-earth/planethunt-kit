@@ -31,3 +31,14 @@ def secondary_depth(time, flux, period, t0, duration):
     if not inside.any():
         return float("nan")
     return float(1 - np.median(flux[inside]))
+
+
+def event_depths(time, flux, period, t0, duration, min_points=5):
+    """One depth per transit. A few deep events can fake a repeating signal."""
+    numbers, inside = transit_numbers(time, period, t0, duration)
+    depths = []
+    for n in np.unique(numbers[inside]):
+        values = flux[inside & (numbers == n)]
+        if len(values) >= min_points:
+            depths.append(float(1 - np.median(values)))
+    return depths
