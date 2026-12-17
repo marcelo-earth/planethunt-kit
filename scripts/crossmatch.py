@@ -23,3 +23,23 @@ def confirmed_matches(tic):
     return query(
         f"select pl_name, pl_orbper from pscomppars where tic_id='TIC {int(tic)}'"
     )
+
+
+def same_period(a, b, tolerance=0.01):
+    """True for the same period, or half or double it."""
+    return any(abs(a * k - b) / b < tolerance for k in (0.5, 1, 2))
+
+
+def main():
+    tic, period = int(sys.argv[1]), float(sys.argv[2])
+    rows = toi_matches(tic) + confirmed_matches(tic)
+    for row in rows:
+        known = row.get("pl_orbper")
+        flag = "MATCH" if known and same_period(period, known) else "other"
+        print(flag, row)
+    if not rows:
+        print("Not listed. That makes it a signal under review, not a discovery.")
+
+
+if __name__ == "__main__":
+    main()
