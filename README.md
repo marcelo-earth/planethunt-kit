@@ -22,3 +22,7 @@ Download public data, find repeating dips, and try hard to prove they are not pl
 Put one target per line in `targets.txt`. Re-running resumes where it stopped.
 
     uv run python scripts/batch.py targets.txt
+
+## Know what you can miss
+
+    uv run python scripts/inject.py "WASP-126"
